@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f1f1;
+  color: #973331;
+  font-family: segoe print;
+}
+
+header {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header h1 {
+  font-size: 4.5rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  opacity: 1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  padding: 20px 40px 60px;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  border-radius: 20px; /* округлые края */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* тень */
+}
+
+.photo:hover img {
+  transform: scale(1.05);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 1rem;
+  opacity: 0.9;
+  text-align: center;
+} 
+
+/* для экранов до 600px (телефоны) */
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr; /* одна колонка вместо нескольких */
+    padding: 10px 20px 40px; /* уменьшаем отступы */
+    gap: 12px; /* уменьшаем промежутки между фото */
+  }
+
+  .photo img {
+    border-radius: 12px; /* чуть меньше скругление */
+  }
+
+  .caption {
+    font-size: 0.8rem; /* чуть меньше текст */
+  }
+}
